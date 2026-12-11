@@ -1,0 +1,42 @@
+services:
+  # --- LES WORKERS (Les esclaves de calcul) ---
+  worker:
+    build: .
+    # On lance Paracooba en mode démon (écoute sur le LAN) avec 1 seul thread
+    command: --worker-count 1 --enable-udp --udp-announcement-interval 500 --auto-shutdown-after-finished-client
+    stop_grace_period: 1s
+    deploy:
+      replicas: ${WORKERS:-3}
+      resources:
+        limits:
+          cpus: '1.0'            # 1 cœur maximum par machine
+          memory: ${NODE_MEM:-1536M}  # RAM divisée équitablement (budget total 6 Go)
+
+  # --- LE MASTER (Le chef d'orchestre) ---
+  master:
+    build: .
+    volumes:
+      # On connecte le dossier "data" de ton PC au dossier "/data" du Master
+      - ./data:/data
+    # Le master prend le fichier, le découpe, et cherche les workers sur le réseau
+    command: --worker-count 1 --enable-udp --udp-announcement-interval 500 --cadical-cubes --resplit ${CNF_FILE:-/data/factor_48bit.cnf}
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: ${NODE_MEM:-1536M}
+    depends_on:
+      - worker
+
+  # --- VERSION NORMALE (1 seul cœur, budget total 6 Go) ---
+  solo:
+    build: .
+    profiles: ["solo"]
+    volumes:
+      - ./data:/data
+    command: --cadical-cubes --worker-count 1 ${CNF_FILE:-/data/factor_48bit.cnf}
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: ${NODE_MEM:-6144M}

@@ -1,0 +1,23 @@
+c --- MINI HACHAGE CRYPTOGRAPHIQUE ---
+c Var 1 : Mot de passe Bit 1 (Inconnu)
+c Var 2 : Mot de passe Bit 2 (Inconnu)
+c Var 3 : Empreinte Hash Bit 1
+c Var 4 : Empreinte Hash Bit 2
+
+p cnf 4 9
+
+c 1) Les engrenages de la porte XOR (Var 3 = Var 1 XOR Var 2)
+1 2 -3 0
+-1 -2 -3 0
+1 -2 3 0
+-1 2 3 0
+
+c 2) Les engrenages de la porte ET (Var 4 = Var 1 ET Var 2)
+-1 -2 4 0
+1 -4 0
+2 -4 0
+
+c 3) LE VERROUILLAGE (Le hash que le pirate a volé)
+c On force la sortie à [Vrai, Faux]
+3 0
+-4 0

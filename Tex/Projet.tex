@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{indentfirst}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\renewcommand{\textbf}[1]{#1}
+\renewcommand{\bfseries}{\mdseries}
+\usepackage{amsmath}
+\usepackage{booktabs,array,tabularx}
+\usepackage[font=small,labelfont=bf,skip=6pt,hypcap=false]{caption}
+\usepackage{pgfplots}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usepackage{listings}
+\usetikzlibrary{positioning, arrows.meta, fit}
+\usepackage{adjustbox}
+\newtheorem{proposition}{Proposition}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{babel}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\pgfplotsset{compat=1.18,every axis/.append style={font=\small,tick label style={font=\footnotesize},title style={font=\small\bfseries},axis line style={black!60},tick style={black!60},grid=major,grid style={black!12}}}
+\definecolor{bertblue}{HTML}{24638D}
+\definecolor{electraorange}{HTML}{B35722}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\contentsname}{Sommaire}}
+\hypersetup{pdftitle={IFT-7020 -- Projet de recherche},pdfsubject={Conteneurisation et répartition de problèmes}}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.14}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setcounter{tocdepth}{2}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+\providecommand{\code}[1]{\texttt{#1}}
+\providecommand{\unr}{\textsuperscript{\dag}}
+
+\lstset{
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	columns=fullflexible,
+	keepspaces=true,
+	showstringspaces=false
+}
+
+% Logo officiel : SVG de l'en-tête de https://www.ulaval.ca/
+\usepgflibrary{svg.path}
+\definecolor{ulavalred}{HTML}{EB212E}
+\definecolor{ulavalyellow}{HTML}{FFC103}
+\definecolor{ulavalblue}{HTML}{0099FF}
+\definecolor{ulavalgray}{HTML}{D9D9D9}
+\newcommand{\LogoUniversiteLaval}{%
+	\begin{tikzpicture}[x=1pt,y=1pt]
+		\pgftransformyscale{-1}
+		\path[use as bounding box] (0,0) rectangle (315,129.8);
+		\pgfsetfillcolor{black}
+		\pgfpathsvg{M138.3 16.7h3.2v15.7c0 4.1-2.9 8.2-9.4 8.2-5.9 0-9.4-3-9.4-8V16.7h3.6v15.4c0 4 2 5.9 6.2 5.9 4.1 0 6-3 6-5.9V16.7zM151.6 16.7h-3.1v23.4h3V22.2l14 17.9h3.2V16.7h-3.1v18.1l-14-18.1zM179.9 16.7v23.4h-3.5V16.7h3.5zM184.9 16.7h3.6l5.8 17.6 6.4-17.6h3l-8.9 23.4H193l-8.1-23.4zM222.4 16.7v2.5H212v7.6h8.3v2.5H212v8.4h10.4v2.5h-14V16.7h14zM238 29.1l.4-.1c1.8-.5 4.4-3.3 4.4-6.4 0-2.8-2.6-5.9-8.3-5.9H228v23.4h3.6V18.9h2.5c3.8 0 5.1 2.2 5.1 4.1 0 2-1.6 4.7-5.2 4.7h-.9l7.9 12.4h4.2l-7.2-11zM259.7 34.6c0-2.2-2.1-3.5-4.5-4.9l-.8-.5c-2.7-1.6-5.5-3.7-5.5-7 0-3.4 3-6 7-6 3.4 0 5.4.8 6.2 1.2-.1.2-.9 2.1-1 2.3-.8-.4-2.4-1-4.6-1-2.5 0-4.1 1.1-4.1 2.9 0 2.2 1.8 3.3 4.1 4.7l1 .6.1.1c2.3 1.5 5.9 3.7 5.9 6.9 0 4-4.3 6.7-8.3 6.7-3.8 0-6-1.1-6.9-1.5.1-.2.9-2 1-2.2 1 .5 3 1.3 6 1.3 2.4-.1 4.4-1.7 4.4-3.6zM272.9 16.7v23.4h-3.5V16.7h3.5zM296.4 16.7v2.5h-7.7v21h-3.6v-21h-7.7v-2.5h19zM304.6 19.1v7.6h8.3v2.5h-8.3v8.4H315v2.5h-14V16.7h14v2.5h-10.4zM311.5 8.8l1.4 2.1-6 3.3-.8-1.3 5.4-4.1zM226.9 49.4v.2c5 1.9 2.3 8.3.1 13.8l-11 27.8-16.1-41.8h-10.7v.2c3.1 2.4 4.8 7.1 6.3 11.1l15.3 39.6h7.7L239 49.4h-12.1zM315 92.7c-3 1.4-6.2 2-9.9 2h-11V49.4h-11.9v.2c3.7 1.3 3.6 7.1 3.6 10.7V100c-4-2-6-6.6-7.9-11l-16.8-39.7h-12.8v.2c3.8 1.1 2.4 4.4 1.2 7.2L236 89c-1.8 4.4-3.8 9-7.9 11v.2h10.1l5.2-13.5h24.8l5.4 13.5H315v-7.5zm-69.2-11.5L255.9 56l10.3 25.2h-20.4zM193.7 89.1l-16.8-39.7h-12.8v.2c3.8 1.1 2.4 4.4 1.2 7.2l-13.5 32.3c-.7 1.6-1.4 3.2-2.1 4.7-1.9.6-4 .9-6.2.9h-11V49.4h-11.9v.2c3.7 1.3 3.6 7.1 3.6 10.7v40h29.9l5.2-13.5h24.8l5.3 13.5h12.2v-.2c-4.2-2.1-6-6.6-7.9-11zm-32.3-7.9L171.5 56l10.3 25.2h-20.4zM0 0v101.4c0 8.7 6.7 15.6 15.3 15.6h24.1c3.2 0 7.4 2.2 9.5 8.3l1.2 3.4c.3.7.7 1.1 1.2 1.1s.9-.4 1.2-1.1l1.2-3.4c2.1-6.1 6.3-8.3 9.5-8.3h24.1c8.6 0 15.3-6.8 15.3-15.6V0H0z}
+		\pgfusepath{fill}
+		\pgfsetfillcolor{ulavalred}
+		\pgfpathsvg{M2.4 2.4h39.7v47H2.4zM2.4 67.6v33.8c0 7.6 5.9 13.1 12.9 13.1h24.1c.9 0 1.8.1 2.7.4V67.6H2.4zM60.3 2.4H100v47H60.3zM60.3 114.9c.9-.3 1.9-.4 2.7-.4h24.1c7 0 12.9-5.5 12.9-13.1V67.6H60.3v47.3z}
+		\pgfusepath{fill}
+		\pgfsetfillcolor{ulavalyellow}
+		\pgfpathsvg{M60.3 49.4v-47H42.1v47H2.4v18.2h39.7v47.3c3.4 1 7.1 3.8 9.1 9.5 2-5.7 5.6-8.6 9.1-9.5V67.6H100V49.4H60.3z}
+		\pgfusepath{fill}
+		\pgfsetfillcolor{black}
+		\pgfpathsvg{M17.1 21.8c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.1-1.7.1-2.1-.1-.2-.1-.4-.4-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.6.3-.9.8-1.1.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1 1.1 4.2 1.4 5.1zM35.3 21.8c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.1-1.7.1-2.1-.1-.2-.1-.4-.4-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.3 1.4 5.2zM17.1 43.3c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1S11.7 44 11.7 44c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.3-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.4 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.2 1.1 4.3 1.4 5.3zM35.3 43.3c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1S29.9 44 29.9 44c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.3-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.4 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.2 1.1 4.3 1.4 5.3zM75 21.8c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.1-1.7.1-2.1-.1-.2-.1-.4-.4-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6H69c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.3 1.4 5.2zM93.2 21.8c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.1-1.7.1-2.1-.1-.2-.1-.4-.4-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.3c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3.9 1.1 4.1 1.4 5zM75 43.3c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1S69.6 44 69.6 44c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.3-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6H69c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.4 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.2 1.1 4.3 1.4 5.3zM93.2 43.3c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1S87.8 44 87.8 44c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.3-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.4 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.2 1.1 4.3 1.4 5.3zM17.1 87c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.4-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.2 1.4 5.2zM35.3 87c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.4-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.2 1.4 5.2zM17.1 108.4c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.3-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.2 1.4 5.2zM35.3 108.4c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.3-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.2 1.4 5.2zM75 87c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.4-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6H69c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.2 1.4 5.2zM93.2 87c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.4-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.2 1.4 5.2zM75 108.4c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.3-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6H69c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.2 1.4 5.2zM93.2 108.4c.1.3-.1.5-.3.6-.4.2-1.6.3-2.1.1 0 0-.6 1.1-1.5 1.1s-1.5-1.1-1.5-1.1c-.5.2-1.7.1-2.1-.1-.2-.1-.4-.3-.3-.6.3-1 1.1-4.1 1.3-5.2l-1.6.6c-.3 1.2-1.1 3.2-2.6 3.3-.2 0-.5-.1-.5-.3.2-1.7 1.2-9.2 1.3-10 .1-.7.3-1.1.8-1.2.5-.2.9 0 1.4.4.4.4 1.9 1.7 1.9 1.7s.2-1.2.2-1.6h-.4c-.2 0-.4-.2-.4-.4l.2-1.5c0-.2.1-.3.2-.3 0 0 .6-.3 1.2-.5.5-.2.9-.2.9-.2.4 0 .8.1 1 .3.3.2.5.6.5 1l.3 3.2s1.5-1.4 1.9-1.7c.5-.5.9-.6 1.4-.4.5.2.7.5.8 1.2.1.7 1.1 8.3 1.3 10 0 .2-.3.3-.5.3-1.5-.1-2.3-2.1-2.6-3.3l-1.6-.6c.3 1.1 1.1 4.2 1.4 5.2zM51.2 32.6c.8 0 1.5-.4 1.9-1 .3.2.7.2 1 .2 1.1 0 2.1-.9 2.2-2 1.2 0 2.2-1 2.2-2.2 0-.5-.2-1-.5-1.4l-2.5-3V22c0-.6-.5-1.1-1.1-1.1h-1.1l-1-1c-.3-.3-.6-.4-1-.4s-.8.2-1 .4l-1 1h-1.1c-.6 0-1.1.5-1.1 1.1v1.2l-2.5 3c-.3.4-.5.9-.5 1.4 0 1.2 1 2.2 2.2 2.2.1 1.1 1 2 2.2 2 .4 0 .7-.1 1-.2.3.6 1 1 1.7 1zM51.2 65.2c.8 0 1.5-.4 1.9-1 .3.2.7.2 1 .2 1.1 0 2.1-.9 2.2-2 1.2 0 2.2-1 2.2-2.2 0-.5-.2-1-.5-1.4l-2.5-3v-1.2c0-.6-.5-1.1-1.1-1.1h-1.1l-1-1c-.3-.3-.6-.4-1-.4s-.8.2-1 .4l-1 1h-1.1c-.6 0-1.1.5-1.1 1.1v1.2l-2.5 3c-.3.4-.5.9-.5 1.4 0 1.2 1 2.2 2.2 2.2.1 1.1 1 2 2.2 2 .4 0 .7-.1 1-.2.3.6 1 1 1.7 1zM22.3 65.2c.8 0 1.5-.4 1.9-1 .3.2.7.2 1 .2 1.1 0 2.1-.9 2.2-2 1.2 0 2.2-1 2.2-2.2 0-.5-.2-1-.5-1.4l-2.5-3v-1.2c0-.6-.5-1.1-1.1-1.1h-1.1l-1-1c-.3-.3-.6-.4-1-.4s-.8.2-1 .4l-1 1h-1.1c-.6 0-1.1.5-1.1 1.1v1.2l-2.5 3c-.3.4-.5.9-.5 1.4 0 1.2 1 2.2 2.2 2.2.1 1.1 1.1 2 2.2 2 .4 0 .7-.1 1-.2.2.6.9 1 1.7 1zM80.2 65.2c.8 0 1.5-.4 1.9-1 .3.2.7.2 1 .2 1.1 0 2.1-.9 2.2-2 1.2 0 2.2-1 2.2-2.2 0-.5-.2-1-.5-1.4l-2.5-3v-1.2c0-.6-.5-1.1-1.1-1.1h-1.1l-1-1c-.3-.3-.6-.4-1-.4s-.8.2-1 .4l-1 1h-1.1c-.6 0-1.1.5-1.1 1.1v1.2l-2.5 3c-.3.4-.5.9-.5 1.4 0 1.2 1 2.2 2.2 2.2.1 1.1 1.1 2 2.2 2 .4 0 .7-.1 1-.2.2.6.9 1 1.7 1zM51.2 97.7c.8 0 1.5-.4 1.9-1 .3.2.7.2 1 .2 1.1 0 2.1-.9 2.2-2 1.2 0 2.2-1 2.2-2.2 0-.5-.2-1-.5-1.4l-2.5-3v-1.2c0-.6-.5-1.1-1.1-1.1h-1.1l-1-1c-.3-.3-.6-.4-1-.4s-.8.2-1 .4l-1 1h-1.1c-.6 0-1.1.5-1.1 1.1v1.2l-2.5 3c-.3.4-.5.9-.5 1.4 0 1.2 1 2.2 2.2 2.2.1 1.1 1 2 2.2 2 .4 0 .7-.1 1-.2.3.6 1 1 1.7 1z}
+		\pgfusepath{fill}
+		\pgfsetfillcolor{ulavalblue}
+		\pgfpathsvg{M51.2 31.9c.5 0 1-.3 1.2-.7l-.4-4c0-.2.1-.3.3-.3.2 0 .3.1.3.2l.7 3.8c.2.1.5.2.7.2.8 0 1.4-.6 1.5-1.4L53.9 26c-.1-.1 0-.3.2-.4.1-.1.3 0 .4.1l1.8 3.4c.8 0 1.5-.7 1.5-1.5 0-.3 0-.6-.2-.8l-2.8-3.4V22c0-.2-.1-.3-.3-.3h-1.4l-1.2-1.2c-.1-.1-.3-.2-.5-.2s-.4.1-.5.2l-1.2 1.2h-1.4c-.2 0-.3.1-.3.3v1.5l-3 3.4c-.2.2-.2.5-.2.8 0 .8.7 1.5 1.5 1.5l1.8-3.4c.1-.1.2-.2.4-.1.1.1.2.2.2.4L47 29.8c.1.8.7 1.4 1.5 1.4.3 0 .5-.1.7-.2l.7-3.8c0-.2.2-.3.3-.2.2 0 .3.2.3.3l-.4 4c.2.3.6.6 1.1.6zM51.2 64.5c.5 0 1-.3 1.2-.7l-.4-4c0-.2.1-.3.3-.3.2 0 .3.1.3.2l.7 3.8c.2.1.5.2.7.2.8 0 1.4-.6 1.5-1.4l-1.6-3.8c-.1-.1 0-.3.2-.4.1-.1.3 0 .4.1l1.8 3.4c.8 0 1.5-.7 1.5-1.5 0-.3 0-.6-.2-.8l-2.8-3.4v-1.5c0-.2-.1-.3-.3-.3h-1.4L51.7 53c-.1-.1-.3-.2-.5-.2s-.4.1-.5.2l-1.2 1.2h-1.4c-.2 0-.3.1-.3.3V56L45 59.4c-.2.2-.2.5-.2.8 0 .8.7 1.5 1.5 1.5l1.8-3.4c.1-.1.2-.2.4-.1.1.1.2.2.2.4L47 62.3c.1.8.7 1.4 1.5 1.4.3 0 .5-.1.7-.2l.7-3.8c0-.2.2-.3.3-.2.2 0 .3.2.3.3l-.4 4c.2.3.6.6 1.1.7zM22.3 64.5c.5 0 1-.3 1.2-.7l-.4-4c0-.2.1-.3.3-.3.2 0 .3.1.3.2l.7 3.8c.2.1.5.2.7.2.8 0 1.4-.6 1.5-1.4L25 58.5c-.1-.1 0-.3.2-.4.1-.1.3 0 .4.1l1.8 3.4c.8 0 1.5-.7 1.5-1.5 0-.3 0-.6-.2-.8l-2.8-3.4v-1.5c0-.2-.1-.3-.3-.3h-1.4L22.8 53c-.1-.1-.3-.2-.5-.2s-.4.1-.5.2l-1.2 1.2h-1.4c-.2 0-.3.1-.3.3V56l-2.8 3.4c-.2.2-.2.5-.2.8 0 .8.7 1.5 1.5 1.5l1.8-3.4c.1-.1.2-.2.4-.1.1.1.2.2.2.4L18 62.3c.1.8.7 1.4 1.5 1.4.3 0 .5-.1.7-.2l.7-3.8c0-.2.2-.3.3-.2.2 0 .3.2.3.3l-.4 4c.2.3.7.6 1.2.7zM80.2 64.5c.5 0 1-.3 1.2-.7l-.4-4c0-.2.1-.3.3-.3.2 0 .3.1.3.2l.7 3.8c.2.1.5.2.7.2.8 0 1.4-.6 1.5-1.4l-1.6-3.8c-.1-.1 0-.3.2-.4.1-.1.3 0 .4.1l1.8 3.4c.8 0 1.5-.7 1.5-1.5 0-.3 0-.6-.2-.8l-2.8-3.4v-1.5c0-.2-.1-.3-.3-.3h-1.4L80.7 53c-.1-.1-.3-.2-.5-.2s-.4.1-.5.2l-1.2 1.2h-1.4c-.2 0-.3.1-.3.3V56L74 59.4c-.2.2-.2.5-.2.8 0 .8.7 1.5 1.5 1.5l1.8-3.4c.1-.1.2-.2.4-.1.1.1.2.2.2.4l-1.6 3.8c.1.8.7 1.4 1.5 1.4.3 0 .5-.1.7-.2l.7-3.8c0-.2.2-.3.3-.2.2 0 .3.2.3.3l-.4 4c0 .2.5.5 1 .6zM51.2 97c.5 0 1-.3 1.2-.7l-.4-4c0-.2.1-.3.3-.3.2 0 .3.1.3.2l.7 3.8c.2.1.5.2.7.2.8 0 1.4-.6 1.5-1.4L53.9 91c-.1-.1 0-.3.2-.4.1-.1.3 0 .4.1l1.8 3.4c.8 0 1.5-.7 1.5-1.5 0-.3 0-.6-.2-.8l-2.8-3.4v-1.5c0-.2-.1-.3-.3-.3h-1.4l-1.2-1.2c-.1-.1-.3-.2-.5-.2s-.4.1-.5.2l-1.2 1.2h-1.4c-.2 0-.3.1-.3.3v1.5L45 92c-.2.2-.2.5-.2.8 0 .8.7 1.5 1.5 1.5l1.8-3.4c.1-.1.2-.2.4-.1.1.1.2.2.2.4L47 94.9c.1.8.7 1.4 1.5 1.4.3 0 .5-.1.7-.2l.7-3.8c0-.2.2-.3.3-.2.2 0 .3.2.3.3l-.4 4c.2.3.6.6 1.1.6z}
+		\pgfusepath{fill}
+		\pgfsetfillcolor{ulavalgray}
+		\pgfpathsvg{M16.3 21.8c-.3.1-.8.2-1.1.2H15l-.7-3c-.1-.5-.5-.5-.5.1l.3 3c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-3c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c.1-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.3.2.3.4l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.4 1 1.2 4.3 1.6 5.7zM34.5 21.8c-.3.1-.9.1-1.1.1h-.2l-.7-2.9c-.1-.5-.5-.5-.5.1l.3 3c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-3c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.4.9 1.2 4.2 1.6 5.6zM16.3 43.3c-.3.1-.9.1-1.1.1H15l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 3c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-3c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c.1-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.3.9 1.1 4.1 1.5 5.6zM34.5 43.3c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.2-.6-.6-.5-.6.1l.3 3c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-3c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.4.9 1.2 4.1 1.6 5.6zM74.2 21.8c-.3.1-.9.2-1.2.2h-.2l-.6-3c-.1-.5-.5-.5-.5.1l.3 3c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-3c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4H69c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.2 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7H73c-.3 0-.4.3-.4.4.3.9 1.2 4.2 1.6 5.6zM92.4 21.8c-.3.1-.9.1-1.1.1h-.2l-.7-2.9c-.1-.5-.5-.5-.5.1l.3 3c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-3c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c.1-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.3.9 1.2 4.2 1.6 5.6zM74.2 43.3c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 3c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-3c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.2 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.2.9 1.1 4.1 1.5 5.6zM92.4 43.3c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 3c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-3c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c.1-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.2.9 1.1 4.1 1.5 5.6zM16.3 87c-.3.1-.9.1-1.1.1H15l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 2.9c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-2.9c.1-.6-.4-.6-.5-.1l-.7 2.8h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1 0-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.4 1 1.2 4.2 1.6 5.7zM34.5 87c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 2.9c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-2.9c.1-.6-.4-.6-.5-.1l-.7 2.8h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.4 1 1.2 4.2 1.6 5.7zM16.3 108.4c-.3.1-.9.1-1.1.1H15l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 2.9c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-2.9c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c.1-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.3.9 1.1 4.1 1.5 5.6zM34.5 108.4c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 2.9c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-2.9c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.3.9 1.1 4.1 1.5 5.6zM74.2 87c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 2.9c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-2.9c.1-.6-.4-.6-.5-.1l-.8 2.8h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3 0 0-.1-.1-.2-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.2 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7H73c-.3 0-.4.3-.4.4.3 1 1.2 4.2 1.6 5.7zM92.4 87c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 2.9c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-2.9c.1-.6-.4-.6-.5-.1l-.8 2.8h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c.1-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3 0 0-.1-.1-.2-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.3 1 1.2 4.2 1.6 5.7zM74.2 108.4c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 2.9c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-2.9c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c0-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.2 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.2.9 1.1 4.1 1.5 5.6zM92.4 108.4c-.3.1-.9.1-1.1.1h-.2l-.6-2.9c-.1-.5-.5-.5-.5.1l.3 2.9c-.1.2-.5.9-.9.9s-.9-.7-.9-.9l.3-2.9c.1-.6-.4-.6-.5-.1l-.6 2.9h-.2c-.3 0-.9 0-1.1-.1.4-1.5 1.2-4.7 1.5-5.7 0-.2-.1-.4-.4-.4h-.2c-.4.1-1.4.5-1.8.7l.2-2.4c.1-.6-.4-.6-.5-.1-.5 2.1-.7 4.9-2.2 5.8.1-1 1.1-8.4 1.2-9.4 0-.2 0-.4.3-.5.2-.1.4 0 .5.2l2.5 2.3c.1.1.3.2.4.1.1 0 .3-.2.3-.3l.3-2.8c0-.1 0-.2-.1-.3-.1-.1-.2-.1-.3-.1h-.4l.1-.9c.3-.1 1-.5 1.4-.5h.1c.2 0 .4.1.6.2.2.1.2.3.3.5l.4 4c0 .2.1.3.3.3.1 0 .3 0 .4-.1l2.5-2.3c.2-.2.3-.2.5-.2.3.1.3.3.3.5.1 1 1.1 8.4 1.2 9.4-1.5-.9-1.8-3.7-2.2-5.8-.1-.5-.6-.5-.5.1l.2 2.4c-.3-.1-1.4-.5-1.8-.7h-.2c-.3 0-.4.3-.4.4.2.9 1.1 4.1 1.5 5.6z}
+		\pgfusepath{fill}
+	\end{tikzpicture}%
+}
+\begin{document}
+	\newgeometry{margin=2.5cm}
+	\hypersetup{pageanchor=false}
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\centering
+		\vspace*{0.5cm}
+		\resizebox{6cm}{!}{\LogoUniversiteLaval}\par
+		\vspace{2.5cm}
+		
+		{\Large Projet de recherche IFT-7020 Équipe07\par}
+		\vspace{0.5cm}
+		{\huge\bfseries Conteneurisation et répartition de problèmes\par}
+		
+		\vspace{2.5cm}
+		{\large
+			Travail présenté à : \\
+			Enseignant principal : M. Claude-Guy Quimper \\
+			\emph{IFT-7020 : Optimisation Combinatoire}\par}
+		
+		\vspace{2.5cm}
+		{\large
+			Travail réalisé par\\
+			\textit{Le GOURRIEREC Ruben, NI : 537 464 102}\\
+			\textit{JONCHERAY Valentin, NI : 537 466 177}\\
+			\textit{RANAIVOJAONA Rova Marc Nicolas, NI : 537 451 622}\par}
+		
+		\vfill
+		{\large\textit{\today}\par}
+	\end{titlepage}
+	
+	\newpage
+	\pagenumbering{gobble}
+	\tableofcontents
+	
+	\newpage
+	
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+	
+		\section{Introduction}
+	Ce projet a pour objectif d'étudier et d'évaluer la possibilité de répartir la charge de calcul liée à la résolution de problèmes SAT et non-SAT (ceux pour lesquels le domaine des variables cibles peut être partitionné) sur plusieurs conteneurs Docker exécutés simultanément sur une même machine. L'idée principale est d'explorer les possibilités offertes par la parallélisation des calculs afin de réduire les temps d'exécution et d'améliorer les performances globales de résolution.
+	
+	Pour cela, différentes architectures ont été utilisées, en faisant varier le nombre de conteneurs ainsi que les ressources matérielles qui leur sont attribuées, notamment la mémoire vive (RAM) et la puissance CPU. Les performances obtenues ont ensuite été comparées entre les différentes configurations, mais également à celles d'une approche classique exécutée sur un ordinateur sans répartition de charge.
+	
+	Au-delà de l'aspect purement technique, ce projet vise également à évaluer l'intérêt d'une telle solution dans un contexte où les ressources informatiques sont limitées. Il s'adresse notamment aux petites équipes de recherche, aux laboratoires disposant de budgets restreints et aux étudiants qui n'ont pas nécessairement les moyens d'accéder à des infrastructures Cloud ou à des ressources de calcul coûteuses. L'objectif est donc de déterminer dans quelle mesure une architecture distribuée reposant sur des conteneurs Docker, mais entièrement hébergée en local sur une seule machine, pourrait permettre d'accélérer significativement les calculs, tout en restant accessible, flexible et peu coûteuse à mettre en œuvre.
+	
+	
+	
+	\section{Description du problème}
+	
+	\paragraph{Problématique} Pour un problème d'optimisation sous contraintes, le découpage en sous-problèmes indépendants exécutés en parallèle via des conteneurs Docker permet-il d'accélérer la résolution par rapport à une approche monolithique avec le même solveur ? Dans quelles conditions (choix du solveur, nombre de cœurs, structure de l'instance) cette parallélisation est-elle avantageuse ? Comment répartir efficacement le problème en sous-problèmes ?
+	
+	Pour répondre à ces questions, nous avons choisi de tester deux types d'approches.
+	Une première repose sur des problèmes SAT issus de la factorisation d'entiers semi-premiers (encodée en formules booléennes DIMACS CNF de $32$ à $62$ bits), et une seconde sur des problèmes non-SAT (règles de Golomb et planification d'horaires).
+	Le tout avec des tailles d'instances croissantes afin d'observer l'évolution du surcoût de parallélisation et d'identifier un éventuel seuil de rentabilité.
+	
+	Les performances ont été évaluées principalement à partir du temps réel de résolution (\textit{wall-clock}) et de l'accélération obtenue par rapport à la référence séquentielle.
+	
+	
+	
+	\section{Approches proposées}
+	Pour notre projet, nous avons voulu tester différents types de problèmes et de solveurs, afin de vérifier si les conclusions restent valables à plus grande échelle.
+	Ainsi, nous avons évalué deux approches distinctes.
+	
+	\subsection{Solveurs SAT}
+	
+	\subsubsection{Problème retenu : factorisation d'entiers semi-premiers en SAT}
+	Pour le volet SAT, nous avons choisi le problème de factorisation d'entiers semi-premiers : étant donné un entier $N = p \times q$ (produit de deux nombres premiers de $b$ bits chacun), il s'agit de retrouver les facteurs $A$ et $B$ tels que $A \times B = N$ (en excluant les solutions triviales $A=1$ ou $B=1$).
+	
+	Ce problème d'inspiration cryptographique est traduit en formule booléenne au format DIMACS CNF via le script \texttt{generate\_benchmarks.py} : un circuit multiplicateur binaire (composé de portes logiques \texttt{AND}, \texttt{XOR}, \texttt{OR}, demi-additionneurs et additionneurs complets) est encodé en clauses par transformation de Tseitin, puis les bits de sortie sont fixés à la représentation binaire de $N$. Trouver une affectation satisfaisante (\texttt{SAT}) revient directement à factoriser $N$.
+	
+	Ce choix présente trois avantages pour notre étude :
+	\begin{itemize}
+		\item Difficulté contrôlable et progressive : en faisant varier la taille de $N$ de $32$ à $62$ bits ($1\,440$ variables / $4\,724$ clauses pour $32$ bits jusqu'à $5\,580$ variables / $18\,449$ clauses pour $62$ bits), le temps de résolution croît exponentiellement, ce qui permet de situer précisément le seuil de rentabilité du parallélisme.
+		\item Instances garanties satisfaisables (\texttt{SAT}) : la solution existe par construction et peut être vérifiée de manière univoque.
+		\item Structure adaptée au découpage : l'arbre de recherche de la factorisation se prête bien à l'approche \textit{Cube-and-Conquer}.
+	\end{itemize}
+	
+	\subsubsection{Solveur retenu : Paracooba et approche \textit{Cube-and-Conquer}}
+	Nous utilisons Paracooba (\texttt{parac}), un solveur SAT distribué conçu pour répartir dynamiquement la recherche sur un réseau de machines. Contrairement au découpage statique du volet non-SAT, Paracooba repose sur le paradigme \textit{Cube-and-Conquer} couplé au solveur CDCL CaDiCaL :
+	\begin{enumerate}
+		\item Le nœud Master charge la formule CNF et découpe dynamiquement l'espace de recherche en sous-problèmes appelés \textit{cubes} (assignations partielles de variables) à l'aide de CaDiCaL (\texttt{--cadical-cubes}).
+		\item Ces cubes sont distribués à la volée aux nœuds Workers disponibles sur le réseau.
+		\item Si un cube s'avère trop difficile à résoudre dans le temps imparti, l'option \texttt{--resplit} permet de le redécouper récursivement en sous-cubes plus petits afin d'équilibrer automatiquement la charge entre les nœuds.
+		\item Dès qu'un nœud trouve une assignation satisfaisante (\texttt{SAT}), le Master agrège le résultat et notifie l'arrêt à l'ensemble des workers (\texttt{--auto-shutdown-after-finished-client}).
+	\end{enumerate}
+	
+	La référence séquentielle (Solo) exécute exactement la même image Docker et le même binaire Paracooba/CaDiCaL sur un seul conteneur (\texttt{--cadical-cubes --worker-count 1}), sans communication réseau.
+	
+	\subsubsection{Architecture conteneurisée sous Docker}
+	L'infrastructure distribuée est entièrement simulée en local sur une seule machine à l'aide de Docker Compose. Tous les nœuds partagent la même image (Ubuntu 22.04 + Paracooba compilé depuis les sources) et communiquent sur un réseau virtuel isolé (\texttt{paracooba-lab\_default}).
+	
+	La découverte des pairs s'effectue automatiquement par diffusion UDP sur le port \texttt{18001} (\texttt{--enable-udp --udp-announcement-interval 500}), suivie d'échanges TCP sur ce même port pour le transfert de la formule, la distribution des cubes et la remontée des résultats. Chaque conteneur est bridé à exactement 1 cœur CPU (\texttt{cpus: '1.0'}), tandis que le budget mémoire total de 6 Go est réparti équitablement entre les $1 + W$ conteneurs actifs (Master + $W$ Workers), afin de comparer l'approche distribuée à la référence Solo (1 cœur, 6 Go) à budget RAM constant.
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{adjustbox}{max width=\textwidth}
+			\begin{tikzpicture}[
+				box/.style={rectangle, rounded corners=3pt, draw=black!70, thick, align=center, font=\small, inner sep=6pt},
+				master/.style={box, fill=blue!12, draw=blue!60!black, minimum width=6.4cm, minimum height=1.5cm},
+				worker/.style={box, fill=orange!12, draw=orange!70!black, minimum width=3.1cm, minimum height=1.4cm},
+				solo/.style={box, fill=gray!14, draw=black!65, minimum width=3.7cm, minimum height=2.3cm},
+				orch/.style={box, fill=green!10, draw=green!50!black, minimum width=8.2cm, minimum height=1.4cm},
+				vol/.style={box, fill=yellow!14, draw=orange!65!black, minimum width=6.0cm, minimum height=1.2cm},
+				arr/.style={-{Stealth[length=2.4mm]}, thick},
+				biarr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick}
+				]
+				
+				% 1) Fonds dessinés EN PREMIER (arrière-plan garanti)
+				\draw[rounded corners=6pt, draw=black!50, thick, fill=white] (0,0) rectangle (17.2,10.5);
+				\node[font=\small\bfseries, above] at (8.6,10.55) {Machine hôte locale (budget mémoire total constant : 6 Go RAM)};
+				
+				\draw[rounded corners=5pt, draw=blue!55!black, dashed, thick, fill=blue!4] (0.5,0.5) rectangle (11.8,7.2);
+				\node[font=\small\bfseries, text=blue!60!black, anchor=west] at (0.75,6.82) {Réseau virtuel Docker \texttt{paracooba-lab\_default} (UDP/TCP :18001)};
+				
+				\draw[rounded corners=5pt, draw=black!45, dashed, thick, fill=gray!6] (12.3,0.5) rectangle (16.7,7.2);
+				\node[font=\small\bfseries, text=black!70] at (14.5,6.82) {Référence séquentielle};
+				
+				% 2) Ligne du haut : Orchestrateur et Volume de données
+				\node[orch] (runner) at (4.8,9.1) {
+					\textbf{Orchestrateur (\texttt{benchmark\_runner.py})}\\
+					Pilote \texttt{docker compose} + mesure via \texttt{docker stats}\\
+					Export : \texttt{benchmark\_results.csv} et graphiques
+				};
+				
+				\node[vol] (data) at (13.4,9.1) {
+					\textbf{Volume hôte \texttt{./data/}}\\
+					\texttt{factor\_32bit.cnf} $\dots$ \texttt{factor\_62bit.cnf}
+				};
+				
+				% 3) Cluster Paracooba : Master + Workers
+				\node[master] (master) at (6.15,5.3) {
+					\textbf{Conteneur Master (\texttt{parac})}\\
+					1 CPU $\mid$ $\lfloor 6144/(1+W)\rfloor$ Mo RAM\\
+					\texttt{--cadical-cubes --resplit --enable-udp}
+				};
+				
+				\node[worker] (w1) at (2.35,1.65) {
+					\textbf{Worker 1}\\
+					1 CPU $\mid$ $\frac{6144}{1+W}$ Mo\\
+					\texttt{--worker-count 1}
+				};
+				\node[worker] (w2) at (6.15,1.65) {
+					\textbf{Worker 2}\\
+					1 CPU $\mid$ $\frac{6144}{1+W}$ Mo\\
+					\texttt{--worker-count 1}
+				};
+				\node[font=\large\bfseries] at (8.05,1.65) {$\dots$};
+				\node[worker] (wn) at (9.95,1.65) {
+					\textbf{Worker $W$ ($1..5$)}\\
+					1 CPU $\mid$ $\frac{6144}{1+W}$ Mo\\
+					\texttt{--worker-count 1}
+				};
+				
+				% 4) Conteneur Solo (Baseline)
+				\node[solo] (solo) at (14.5,3.7) {
+					\textbf{Conteneur Solo}\\
+					Profil \texttt{--profile solo}\\
+					1 CPU $\mid$ $6144$ Mo RAM\\
+					\texttt{--cadical-cubes}\\
+					\texttt{--worker-count 1}\\
+					(isolé, sans réseau)
+				};
+				
+				% 5) Flèches propres (sans traverser de texte)
+				\draw[arr, draw=black!75] (runner.south) -- (4.8,7.2)
+				node[midway, fill=white, inner sep=2pt, font=\scriptsize] {\texttt{WORKERS}, \texttt{NODE\_MEM}, \texttt{CNF\_FILE}};
+				
+				\draw[arr, draw=orange!70!black] (data.south) -- (13.4,7.85) -| (10.9,5.3) -- (master.east);
+				\draw[arr, draw=orange!70!black, dashed] (13.4,7.85) -| (14.5,7.2);
+				\node[fill=white, inner sep=2pt, font=\scriptsize, text=orange!70!black] at (12.6,7.85) {Montage \texttt{/data}};
+				
+				% Bus de communication Master <-> Workers
+				\draw[thick, draw=blue!65!black] (master.south) -- (6.15,3.45);
+				\draw[thick, draw=blue!65!black] (2.35,3.45) -- (9.95,3.45);
+				\draw[biarr, draw=blue!65!black] (2.35,3.45) -- (w1.north);
+				\draw[biarr, draw=blue!65!black] (6.15,3.45) -- (w2.north);
+				\draw[biarr, draw=blue!65!black] (9.95,3.45) -- (wn.north);
+				
+				\node[font=\scriptsize, text=blue!65!black, fill=blue!4, inner sep=2pt] at (3.85,3.85) {UDP :18001 (découverte auto)};
+				\node[font=\scriptsize, text=blue!65!black, fill=blue!4, inner sep=2pt] at (8.75,3.85) {TCP :18001 (cubes / redécoupage / SAT)};
+				
+			\end{tikzpicture}
+		\end{adjustbox}
+		\caption{Architecture conteneurisée Docker pour le volet SAT : cluster Paracooba (Master + $W$ Workers reliés par réseau virtuel UDP/TCP) comparé à la référence Solo sur une même machine hôte à budget RAM constant (6 Go).}
+		\label{fig:archi_sat}
+	\end{figure}
+	
+	\subsection{Solveurs non-SAT}
+	\subsubsection{Résolution directe (baseline) et choix des solveurs}
+	Pour le volet NON-SAT, la référence est le solveur appliqué au problème complet (même image Docker, même nombre de cœurs \texttt{-p}). Nous avons choisi deux solveurs MiniZinc natifs et complets (preuve d’optimalité) aux architectures opposées : \textbf{Chuffed}, strictement séquentiel (mono-thread) avec apprentissage de \textit{nogoods}, et \textbf{OR-Tools CP-SAT}, portefeuille multi-thread avec partage de bornes. Ce contraste permet d'évaluer l'apport du découpage autant sur un moteur incapable de paralléliser seul que sur un solveur nativement parallèle. \textbf{Limite :} ce choix reste guidé par la commodité technique. Les deux moteurs intègrent l'apprentissage, contrairement aux solveurs à propagation pure (ex. Gecode, non retenu) classiquement utilisés pour évaluer l'EPS ; de plus, l'absence de solution de Chuffed sur les horaires restreint l'analyse centrale aux seules règles de Golomb.
+	
+	\subsubsection{Découpage par partition de domaines}
+	On choisit $k$ expressions $e_1, \dots, e_k$ à valeurs dans $[\ell, h]$ et on découpe ce domaine en $p$ intervalles disjoints. Chaque sous-problème $P_j$ ajoute au modèle initial les contraintes $e_i \in I_{i,j_i}$.
+	
+	\begin{proposition}[Préservation de l’optimum]
+		Si toute solution de $P$ vérifie $e_i \in [\ell, h]$, les sous-problèmes $P_j$ partitionnent l'ensemble des solutions de $P$, d'où $\min_{P} f = \min_{j} \min_{P_j} f$.
+	\end{proposition}
+	
+	\begin{proof}
+		Comme les intervalles sont disjoints et couvrent $[\ell, h]$, chaque solution valide appartient à un unique sous-problème $P_j$. La réciproque est immédiate.
+	\end{proof}
+	
+	L’hypothèse sur $[\ell, h]$ est critique : une plage trop étroite pour \texttt{debut} ($0$ à $31$) a généré $16$ sous-problèmes tous infaisables, alors que le problème complet admettait des solutions. Enfin, lorsque le modèle impose $e_1 \le e_2$, les combinaisons incohérentes sont écartées d'avance, ramenant (pour $k=2$ et $p=6$) $p^2 = 36$ à $p(p+1)/2 = 21$ sous-problèmes.
+	
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{Non-sat-technique.jpeg}
+		\caption{Architecture d’exécution distribuée par file atomique et partage dynamique de borne.}
+		\label{fig:archi_nonsat}
+	\end{figure}
+	
+	
+	\subsubsection{Résolution dans des conteneurs Docker et partage de borne}
+	$W$ conteneurs piochent les sous-problèmes dans une file (prise par renommage atomique de fichier), les résolvent avec la même commande que la baseline (recherche libre \code{-f}) et écrivent leur résultat. Avant chaque sous-problème, la contrainte $f<b$ est ajoutée, $b$ étant la meilleure valeur trouvée par tous. Si tous les sous-problèmes terminent en OPTIMAL ou UNSAT, la meilleure valeur $b^\ast$ est l'optimum : une solution de valeur $<b^\ast$ appartiendrait à un $P_j$ démarré avec $b\ge b^\ast$ et contredirait son statut. Avec $t_i$ le temps du sous-problème $i$, $c$ le surcoût de lancement et $n$ le nombre de sous-problèmes, le temps de résolution vérifie
+	\begin{equation}
+		T_{\text{solve}}\ \ge\ \max\Big(\max_i (t_i+c),\ \tfrac1W\textstyle\sum_{i=1}^n (t_i+c)\Big) :
+		\label{eq:borne}
+	\end{equation}
+	il ne peut descendre sous le sous-problème le plus difficile, et $nc$ pénalise un grand nombre de sous-problèmes.
+	
+	
+	\section{Protocole d'expérimentation}
+	L'approche a globalement été similaire, mais la répartition entre workers ne se fait pas de la même façon.
+	
+	\subsection{Solveurs SAT}
+	
+	\subsubsection{Configurations et instances}
+	Les expérimentations SAT comparent la référence Solo (1 CPU, 6\,144 Mo de RAM) à l'architecture distribuée Paracooba composée d'un Master et de $W \in \{1, 2, 3, 4, 5\}$ Workers, soit $p = 1 + W \in \{2, 3, 4, 5, 6\}$ cœurs au total. Afin de maintenir un budget mémoire global constant de 6 Go, la limite RAM par conteneur (\texttt{NODE\_MEM}) est fixée à $\lfloor 6144 / p \rfloor$ Mo ($3\,072$ Mo pour 1 worker, $2\,048$ Mo pour 2, $1\,536$ Mo pour 3, $1\,228$ Mo pour 4 et $1\,024$ Mo pour 5).
+	
+	Chaque configuration est évaluée sur des instances de factorisation de taille croissante : \texttt{factor\_32bit.cnf}, \texttt{factor\_36bit.cnf}, \texttt{factor\_40bit.cnf}, \texttt{factor\_44bit.cnf}, \texttt{factor\_48bit.cnf}, \texttt{factor\_52bit.cnf}, \texttt{factor\_56bit.cnf}, \texttt{factor\_60bit.cnf} et \texttt{factor\_62bit.cnf}.
+	
+	\subsubsection{Métriques et automatisation}
+	L'ensemble de la campagne est orchestré par le script \texttt{benchmark\_runner.py}, qui nettoie systématiquement les conteneurs (\texttt{docker compose down --remove-orphans}) entre chaque exécution et enregistre les résultats en continu dans \texttt{results/benchmark\_results.csv}. Pour chaque couple (taille en bits, configuration), les métriques suivantes sont relevées :
+	\begin{itemize}
+		\item Temps réel (\textit{wall-clock}) $T_p$ (en secondes) jusqu'à l'obtention du statut \texttt{SAT} ;
+		\item Accélération (speedup) $S_p = T_{\text{solo}} / T_p$, efficacité parallèle $E_p = (S_p / p) \times 100\,\%$, gain de temps et surcoût $p \cdot T_p - T_{\text{solo}}$ ;
+		\item Utilisation matérielle échantillonnée via \texttt{docker stats} : CPU cumulé moyen (\%), pic de mémoire vive cumulée (Mo) et trafic réseau total échangé entre conteneurs (Mo).
+	\end{itemize}
+	
+	\subsection{Solveurs non-SAT}
+	
+	\subsubsection{Configurations}
+	Chuffed : baseline à 1 cœur, découpage $1\times1$, $2\times1$, $4\times1$ (workers $\times$ cœurs). CP-SAT : baseline à 1, 2, 4 cœurs, découpage $1\times1$, $2\times2$, $4\times1$ ; la configuration $1\times1$ isole l'effet du découpage seul. Le partage de borne est activé partout.
+	
+	\subsubsection{Métriques et contrôles}
+	\textbf{Mesures} : temps total (horloge de l'hôte, génération incluse) ; accélération $S_1$ (contre la baseline à 1 cœur) et $S_=$ (contre la baseline à même nombre de cœurs, pour CP-SAT) ; déséquilibre $\rho=\max_i t_i/\sum_i t_i$ ; taux de preuve. \textbf{Contrôles} : même image Docker, recherche libre et paramètres par défaut ; trois répétitions (médiane, minimum, maximum) car les solveurs multi-thread ne sont pas déterministes ; limite de 1000\,s (globale et par sous-problème) ; nettoyage entre exécutions et vérification qu'un problème n'a qu'un optimum prouvé ; script \code{run\_benchmark.py} automatisant exécutions, reprise après interruption et tableaux.
+	
+	\subsubsection{Menaces à la validité}
+	Peu d'instances ; trois répétitions seulement ; \textbf{censure} à 1000\,s : une médiane proche de 1001\,s signifie « non terminé » et les accélérations marquées \unr{} ne sont que des bornes ; une seule machine, dont les conteneurs partagent les mêmes cœurs ; pas de graine fixée ; partage de borne activé partout, sans ablation. Les conclusions sont limitées au régime étudié : découpage statique grossier, une machine, 4 cœurs.
+	
+	
+	
+	\section{Résultats}
+	\subsection{Solveurs SAT}
+	\subsubsection{Résultats mesurés}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{image.png}
+		\caption{Résultats du benchmark SAT : temps de résolution, speedup et scalabilité de Paracooba (1 à 5 workers) comparés à l'exécution Solo (budget total 6 Go).}
+		\label{fig:resultat_sat}
+	\end{figure}
+	
+	Le tableau~\ref{tab:sat_results} synthétise les temps médians de résolution (ainsi que l'intervalle $[\min\,;\,\max]$ sur trois répétitions), l'accélération $S_p$ et le pic mémoire cumulé pour les instances de 32 à 52~bits, en complément des courbes présentées à la figure~\ref{fig:resultat_sat}. Toutes les exécutions ont abouti au statut \texttt{SAT}.
+	
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{@{}llcccc@{}}
+			\toprule
+			Instance & Configuration (cœurs) & Médiane (s) & $[\min\,;\,\max]$ (s) & $S_p$ & RAM pic (Mo) \\
+			\midrule
+			32~bits & Solo (1) & 0,97 & $[0,93\,;\,0,98]$ & 1,00$\times$ & -- \\
+			& 1 / 3 / 5 workers (2 / 4 / 6) & 2,68 / 3,41 / 4,13 & $[2,65\,;\,4,20]$ & 0,36 / 0,28 / 0,24$\times$ & -- \\
+			\midrule
+			36~bits & Solo (1) & 1,64 & $[1,64\,;\,1,73]$ & 1,00$\times$ & -- \\
+			& 1 / 3 / 5 workers (2 / 4 / 6) & 2,74 / 3,70 / 4,21 & $[2,69\,;\,4,53]$ & 0,60 / 0,45 / 0,39$\times$ & -- / -- / 3,4 \\
+			\midrule
+			40~bits & Solo (1) & 3,29 & $[3,29\,;\,3,32]$ & 1,00$\times$ & 8,4 \\
+			& 1 / 3 / 5 workers (2 / 4 / 6) & 5,18 / 5,75 / 6,35 & $[4,98\,;\,7,02]$ & 0,64 / 0,57 / 0,52$\times$ & 15,9 / 24,2 / 32,8 \\
+			\midrule
+			44~bits & Solo (1) & 6,99 & $[6,98\,;\,7,04]$ & 1,00$\times$ & 14,0 \\
+			& 1 worker (2) & 20,68 & $[13,06\,;\,24,93]$ & 0,34$\times$ & 29,8 \\
+			& 2 workers (3) & 15,58 & $[6,25\,;\,15,80]$ & 0,45$\times$ & 38,4 \\
+			& 3 workers (4) & 9,89 & $[8,20\,;\,11,13]$ & 0,71$\times$ & 36,6 \\
+			& 4 workers (5) & 6,92 & $[5,36\,;\,12,43]$ & 1,01$\times$ & 32,8 \\
+			& 5 workers (6) & 8,63 & $[6,32\,;\,24,54]$ & 0,81$\times$ & 40,8 \\
+			\midrule
+			48~bits & Solo (1) & 159,81 & $[159,58\,;\,160,77]$ & 1,00$\times$ & 43,6 \\
+			& 1 worker (2) & 57,89 & $[4,95\,;\,90,08]$ & 2,76$\times$ & 55,1 \\
+			& 2 workers (3) & 14,66 & $[13,70\,;\,23,49]$ & 10,90$\times$ & 41,5 \\
+			& 3 workers (4) & 20,29 & $[14,13\,;\,117,49]$ & 7,88$\times$ & 52,4 \\
+			& 4 workers (5) & 71,92 & $[12,14\,;\,96,38]$ & 2,22$\times$ & 113,9 \\
+			& 5 workers (6) & 32,27 & $[22,52\,;\,39,93]$ & 4,95$\times$ & 93,2 \\
+			\midrule
+			52~bits & Solo (1) & 525,05 & $[523,03\,;\,525,45]$ & 1,00$\times$ & 90,4 \\
+			& 1 worker (2) & 370,63 & $[310,45\,;\,581,70]$ & 1,42$\times$ & 126,5 \\
+			& 2 workers (3) & 404,99 & $[89,66\,;\,606,52]$ & 1,30$\times$ & 161,7 \\
+			& 3 workers (4) & 274,13 & $[206,37\,;\,301,93]$ & 1,92$\times$ & 178,7 \\
+			& 4 workers (5) & 432,60 & $[177,82\,;\,535,16]$ & 1,21$\times$ & 216,4 \\
+			& 5 workers (6) & 180,94 & $[98,77\,;\,196,32]$ & 2,90$\times$ & 191,7 \\
+			\bottomrule
+		\end{tabular}
+		\caption{Résultats du benchmark SAT (médianes et bornes sur trois répétitions, budget mémoire total constant de 6~Go). Les instances de 56 à 62~bits n'ont pas été exécutées (voir analyse).}
+		\label{tab:sat_results}
+	\end{table}
+	
+	\subsubsection{Analyse et comportement du solveur}
+	
+	\paragraph{Seuil de rentabilité à partir de 48~bits.}
+	Deux régimes distincts apparaissent clairement sur les courbes de temps de résolution et de \textit{speedup} :
+	\begin{itemize}
+		\item \textbf{De 32 à 44~bits (régime dominé par le surcoût) :} la résolution séquentielle est rapide (de 0,97\,s à 6,99\,s). Dans cette zone, le coût fixe de l'architecture distribuée (démarrage des conteneurs Docker, découverte des pairs en UDP, transfert de la formule CNF et découpage initial en cubes) dépasse le temps de calcul pur. L'accélération reste donc inférieure à $1\times$ (entre $0,24\times$ et $0,81\times$), à l'exception marginale de 44~bits avec 4~workers qui atteint tout juste le seuil d'équilibre ($1,01\times$).
+		\item \textbf{À partir de 48~bits (régime rentable) :} dès que la difficulté augmente fortement (159,8\,s en Solo à 48~bits, puis 525,1\,s à 52~bits), la répartition dynamique des tâches par \textit{Cube-and-Conquer} devient systématiquement avantageuse pour \emph{toutes} les configurations distribuées. À 48~bits, la médiane passe sous les 72\,s (jusqu'à 14,7\,s avec 2~workers, soit $10,90\times$). À 52~bits, toutes les configurations battent également le mode Solo, avec une accélération atteignant $2,90\times$ à 5~workers (180,9\,s contre 525,1\,s, soit un gain de temps de 65,5\,\%).
+	\end{itemize}
+	
+	\paragraph{Forte variance liée à l'exploration en arbre.}
+	Alors que l'exécution Solo est quasi déterministe (moins de 0,5\,\% d'écart entre les trois répétitions à 48 et 52~bits), l'exécution distribuée présente une dispersion importante. Par exemple, à 48~bits, les temps varient de 4,95\,s à 90,08\,s avec 1~worker et de 14,13\,s à 117,49\,s avec 3~workers ; à 52~bits avec 2~workers, ils s'étendent de 89,66\,s à 606,52\,s.
+	
+	Ce phénomène s'explique par la nature même d'une recherche SAT dans un arbre binaire : l'instance étant satisfaisable, la résolution s'arrête dès que l'un des nœuds explore la branche contenant les facteurs $(p, q)$. En parallèle, l'ordre effectif d'exploration des cubes et des redécoupages (\texttt{--resplit}) dépend du cadencement réseau et CPU des conteneurs. Lorsqu'un worker tombe rapidement sur la branche solution, on observe des accélérations \emph{super-linéaires} (ex.\ $10,90\times$ avec 3~cœurs à 48~bits, ou 4,95\,s sur une répétition avec 2~cœurs). À l'inverse, si les workers explorent d'abord des sous-arbres infaisables, le temps s'allonge et peut ponctuellement dépasser le temps Solo. Ce biais aléatoire explique à la fois la non-monotonie des courbes de scalabilité (par exemple, 4~workers plus lent en médiane que 3~workers à 48 et 52~bits) et la sensibilité des moyennes et médianes sur un échantillon réduit de trois répétitions.
+	
+	\paragraph{Ressources matérielles et limites de l'expérimentation.}
+	Sur les instances évaluées, ni la mémoire vive ni le réseau ne constituent un goulot d'étranglement : le pic mémoire cumulé reste très inférieur au budget de 6~Go (au maximum 216,4~Mo à 52~bits avec 4~workers) et le trafic réseau demeure modeste (au plus 6,29~Mo). En revanche, bien que des instances de 56, 60 et 62~bits aient été préparées dans le protocole, elles n'ont pas pu être testées faute de puissance CPU et de temps de calcul disponibles en local : la croissance exponentielle du temps de résolution (7\,s à 44~bits, 160\,s à 48~bits, 525\,s à 52~bits en Solo) rendrait une campagne complète sur 6~configurations et 3~répétitions prohibitive sur une seule machine.
+	
+	\subsection{Solveurs non-SAT}
+	\subsubsection{Résultats mesurés}
+	
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\setlength{\tabcolsep}{3.5pt}
+		\begin{tabular}{@{}llcrcccc@{}}
+			\toprule
+			Instance & Solveur / config. & Cœurs & Médiane (s) & Prouvé & $S_1$ & $S_=$ & $\rho$\\
+			\midrule
+			Golomb 10 & Chuffed, baseline & 1 & 6,1 & 3/3 & -- & -- & --\\
+			& Chuffed, découpage $1\times1$ & 1 & 11,9 & 3/3 & 0,51 & 0,51 & 56\,\%\\
+			& Chuffed, découpage $4\times1$ & 4 & 8,6 & 3/3 & 0,71 & -- & 43\,\%\\
+			& CP-SAT, baseline & 1 / 2 / 4 & 94,8 / 23,5 / 14,9 & 3/3 & -- / 4,04 / 6,37 & -- & --\\
+			& CP-SAT, découpage $2\times2$ & 4 & 39,9 & 3/3 & 2,37 & 0,37 & 51\,\%\\
+			& CP-SAT, découpage $4\times1$ & 4 & 89,2 & 3/3 & 1,06 & 0,17 & 53\,\%\\
+			\midrule
+			Golomb 11 & Chuffed, baseline & 1 & 169,4 & 3/3 & -- & -- & --\\
+			& Chuffed, découpage $1\times1$ & 1 & 198,5 & 3/3 & 0,85 & 0,85 & 98\,\%\\
+			& Chuffed, découpage $4\times1$ & 4 & 215,5 & 3/3 & 0,79 & -- & 61\,\%\\
+			& CP-SAT, baseline & 1 / 2 / 4 & $>$1000 / $>$1000 / 792,8 & 0/3, 0/3, 3/3 & -- / 1,00\unr / 1,26\unr & -- & --\\
+			& CP-SAT, découpage $2\times2$, $4\times1$ & 4 & $>$1000 & 0/3 & 1,00\unr & 0,79\unr & 50\,\%\\
+			\midrule
+			Horaires & CP-SAT, baseline & 1 / 2 / 4 & 752,3 / 206,9 / 135,0 & 3/3 & -- / 3,64 / 5,57 & -- & --\\
+			& CP-SAT, découpage $1\times1$ & 1 & $>$1000 & 0/3 & 0,75\unr & 0,75\unr & 98\,\%\\
+			& CP-SAT, découpage $2\times2$ & 4 & 520,0 & 3/3 & 1,45 & 0,26 & 57\,\%\\
+			& CP-SAT, découpage $4\times1$ & 4 & $>$1000 & 0/3 & 0,75\unr & 0,13\unr & 49\,\%\\
+			\bottomrule
+		\end{tabular}
+		\caption{Médianes de trois répétitions (limite 1000\,s ; \unr{} : borne due à la censure). Golomb 10, CP-SAT $1\times1$ : 88,1\,s, 2/3 prouvées (répétition aberrante, voir ci-dessous).}
+		\label{tab:res}
+	\end{table}
+	
+	\textbf{Cas non exploitables.} Golomb $n=12$ : aucune des 30 exécutions ne termine en 1000\,s. Horaires avec Chuffed : aucune exécution ne retourne de solution et le solveur s'arrête en 2 à 19\,s, probablement une erreur ou une incompatibilité avec le modèle; cette combinaison est exclue.
+	
+	\textbf{Qualité des mesures.} Plusieurs maxima dépassent largement la limite (jusqu'à 48\,629\,s pour une baseline Chuffed prouvée) : ce sont des artefacts d'horloge, très probablement une mise en veille ou un blocage de Docker Desktop, qui ont aussi faussé un statut (Golomb 10, CP-SAT $1\times1$). Les médianes sont épargnées (une seule valeur aberrante par cellule sur 3).
+	
+	\subsubsection{Analyse et comportement des solveurs}
+	Les explications suivantes s'appuient sur le fonctionnement connu des solveurs et sur les mesures ; \emph{aucune n'a été testée directement} (nous n'avons pas analysé les journaux ni les statistiques des solveurs).
+	
+	\paragraph{Le découpage ne bat pas la résolution directe.} Avec Chuffed, $S_1<1$ dans les six configurations terminées (0,51 à 0,85) malgré jusqu'à 4 cœurs. Avec CP-SAT à cœurs égaux, la résolution directe est 2,7 à 5,9 fois plus rapide ($S_=$ de 0,37 et 0,17 sur Golomb 10, 0,26 sur les horaires). Le découpage ne gagne que contre CP-SAT à 1 cœur ($S_1=2{,}37$ et $1{,}45$), référence peu compétitive.
+	
+	\paragraph{Pourquoi un sous-problème domine (borne~\eqref{eq:borne}).} $\rho$ vaut 43 à 100\,\%. Sur Golomb 10 avec Chuffed, 2 ou 4 workers donnent le même temps (8,7\,s, 8,6\,s) ; sur $n=11$, quatre workers (215,5\,s) ne battent pas un seul (198,5\,s). Le découpage répartit la preuve d'optimalité mais ne la raccourcit pas : prouver que rien ne vaut moins que l'optimum exige d'épuiser les branches proches de l'optimum, concentrées dans quelques tranches. Avec 21 sous-problèmes, un déséquilibre de 50\,\% ou plus est quasi inévitable : c'est la conséquence directe de la granularité retenue (tableau~\ref{tab:eps}).
+	
+	\paragraph{Chuffed : apprentissage perdu, surcoût de lancement.} Chuffed apprend des clauses à chaque conflit ; en exécution directe, ce qui est appris dans une partie de l'arbre sert dans le reste. Découpé, chaque sous-problème repart sans cet acquis (hypothèse expliquant que le travail cumulé augmente : $\rho$ passe de 98\,\% à 61\,\% sur $n=11$ sans gain de temps). Les sous-problèmes infaisables coûtent environ 0,3\,s chacun (compilation et démarrage) : $6{,}1+21\times0{,}3\approx12{,}4$\,s est cohérent avec les 11,9\,s mesurés, ce qui explique l'essentiel du doublement du temps sur $n=10$, instance trop petite pour être discriminante. Sur $n=11$ le même surcoût ne pèse que 17\,\%.
+	
+	\paragraph{CP-SAT : le portefeuille est déjà la parallélisation.} À 1 thread, CP-SAT n'exécute qu'une stratégie ; à plusieurs threads, il lance en parallèle des stratégies différentes (recherche fixe, relaxation linéaire, recherche à voisinage large) qui partagent bornes et clauses. Cela est compatible avec l'accélération observée supérieure au nombre de cœurs (94,8\,s $\to$ 14,9\,s ou 752\,s $\to$ 135\,s sur 4 cœurs) : le gain vient de la \emph{diversité} et non d'un partage du travail, et la baseline à 1 thread est peu performante. Le découpage supprime cette diversité (1 ou 2 threads par sous-problème) et empêche tout partage autre que la borne lue au démarrage. Sur les horaires, les découpages $1\times1$ et $4\times1$ n'ont prouvé l'optimum dans aucune répétition alors que la baseline à 1 cœur y parvient en 752\,s : les contraintes ajoutées modifient probablement le pré-traitement et la recherche libre. Enfin, le solveur compte plus que la parallélisation : Chuffed à 1 cœur (6,1\,s) bat CP-SAT à 4 cœurs (14,9\,s) sur Golomb 10, et 169\,s contre 793\,s sur $n=11$.
+	
+	
+	
+	\section{Conclusion}
+	
+	\subsection{Solveurs SAT}
+	Pour le volet SAT, l'architecture conteneurisée basée sur Paracooba et le paradigme \textit{Cube-and-Conquer} montre que la répartition dynamique de la recherche sur une seule machine locale devient réellement pertinente à partir d'un seuil de difficulté suffisant, situé ici autour de 48~bits. En deçà (32 à 44~bits), le surcoût d'orchestration Docker et de communication réseau annule le bénéfice du parallélisme ; au-delà (48 et 52~bits), l'ensemble des configurations distribuées surpasse l'exécution séquentielle, réduisant par exemple le temps médian de 525\,s à 181\,s à 52~bits avec 5~workers ($2,90\times$), tout en consommant très peu de mémoire vive et de bande passante.
+	
+	Toutefois, nos mesures soulignent une limite inhérente aux problèmes SAT satisfaisables explorés en arbre : le temps de résolution dépend fortement de la chance de tomber tôt sur la branche solution, ce qui introduit une forte variance d'une exécution à l'autre et rend la scalabilité irrégulière sur seulement trois répétitions. Enfin, faute de ressources CPU et de temps suffisants pour évaluer des instances de plus grande taille (56~bits et plus), l'étude n'a pas pu mesurer le comportement asymptotique de Paracooba sur des instances beaucoup plus lourdes, ni sur des instances insatisfaisables (\texttt{UNSAT}), où l'exploration exhaustive de l'arbre permettrait d'évaluer la scalabilité pure sans biais de découverte précoce.
+	
+	\subsection{Solveurs non-SAT}
+	\textbf{Bilan.} Nous avons réalisé et justifié un pipeline de découpage MiniZinc et Docker indépendant du solveur, avec un protocole reproductible. Dans nos expériences, le découpage statique en 21 sous-problèmes n'accélère pas la résolution : il est plus lent que Chuffed seul (0,51 à 0,85) et que CP-SAT multi-thread à cœurs égaux (2,7 à 5,9 fois). Les causes plausibles sont la concentration du travail dans un sous-problème, la perte de l'apprentissage et de la diversité interne des solveurs, et le surcoût de lancement. Ce résultat réfute une \emph{instanciation} (granularité faible, variables choisies à la main, une machine) et non l'EPS, dont le dispositif n'a pas été reproduit.
+	
+	\textbf{Leçons apprises.}
+	\begin{enumerate}
+		\item \textbf{Reproduire d'abord fidèlement la méthode de référence} (décomposition par l'arbre de recherche avec propagation, $\sim30$ sous-problèmes par worker) avant de la simplifier : notre simplification a retiré ce qui fait fonctionner l'EPS.
+		\item \textbf{Choisir les solveurs par la question, pas par commodité} : inclure un solveur à propagation (Gecode) comparable à la littérature, et diagnostiquer les échecs (Chuffed sur les horaires) avant la campagne.
+		\item \textbf{Mesurer avant de découper} : un pilote $1\times1$ donne $\rho$ à faible coût ; $\rho\approx98\,\%$ annonçait l'échec du parallélisme, aucun ordonnancement ne pouvant passer sous $\max_i t_i$.
+		\item \textbf{Fixer la baseline la plus forte, à ressources égales} : le gain contre CP-SAT à 1 cœur était trompeur ; la bonne référence est $S_=$.
+		\item \textbf{Choisir des instances discriminantes} : une baseline de 30 à 300\,s ; Golomb 10 (surcoût dominant) et Golomb 12 (censure ; 30 exécutions, environ huit heures de calcul sans information) ne l'étaient pas.
+		\item \textbf{Valider et instrumenter} : tests de cohérence avant mesure (le bug de plage de domaine), temps interne du solveur plutôt qu'horloge hôte, ablations (avec et sans partage de borne), et analyse des journaux pour tester les explications avancées ici.
+	\end{enumerate}
+	
+	\textbf{Perspectives.} \\
+	!!!!!!!!!!! A MODIF pour faire correspondre avec la pensée d'équipe avec petit budget => ce qui pourrait être amélioré de façon réaliste. !!!!!!!!!!!\\
+	Le découpage reste prometteur là où notre dispositif ne pouvait pas le montrer : plusieurs machines (où la baseline ne peut plus utiliser tous les cœurs), solveur séquentiel sur instance longue, décomposition par l'arbre de recherche avec beaucoup plus de sous-problèmes, redécoupe adaptative, tranches non uniformes guidées par un pilote. Un résultat négatif bien instrumenté a ici une valeur : il indique où chercher et comment éviter de dépenser du calcul pour rien.
+	
+	
+	\section{Annexe}
+	Lien vers le github Non-SAT: \url{mettre url} \\
+	Lien vers le github SAT : \url{mettre url}
+	
+	\appendix
+	\section{Forme d'un sous-problème généré}
+	\begin{lstlisting}[caption={Exemple de fichier sub\_0001.mzn (Golomb, tranches uniformes).}]
+		% sub_0001
+		constraint mark[2] >= 1 /\ mark[2] <= 13;
+		constraint mark[n]-mark[n-1] >= 14 /\ mark[n]-mark[n-1] <= 26;
+	\end{lstlisting}
+	
+	
+
+	
+\end{document}
